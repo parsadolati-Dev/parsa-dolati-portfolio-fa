@@ -50,6 +50,28 @@ footer{position:relative;padding:30px 0 48px;color:#9d9688;text-align:center}
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{gap:40px}}
 @media(max-width:720px){.wrap{padding-inline:18px}.hero{padding:52px 0 44px}.hero-grid,.grid,.timeline{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:min(280px,82vw)}section{padding:42px 0}.card,.item{padding:22px 20px}.contact{padding:28px 22px}.skills span{white-space:normal;text-wrap:balance}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;font-size:.85rem;font-weight:700;color:var(--gold2);border:1px solid rgba(232,180,90,.35);background:rgba(232,180,90,.08);margin-bottom:14px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.contact .sec-sub{color:var(--muted);max-width:38em;margin-bottom:26px;text-wrap:pretty}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.c-card{background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.28);transition:transform .4s cubic-bezier(.2,.9,.25,1.15),border-color .4s}
+.c-card:hover{transform:translateY(-4px);border-color:rgba(232,180,90,.42)}
+.c-top{display:flex;align-items:center;gap:16px}
+.c-icon{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 24px -8px rgba(232,180,90,.55),inset 0 1px 1px rgba(255,255,255,.45)}
+.c-icon svg{width:26px;height:26px;stroke:#201708;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-icon svg.fill{fill:#201708;stroke:none}
+.c-label{font-size:.85rem;color:var(--muted);font-weight:600;margin:0}
+.c-value{font-size:1.12rem;font-weight:800;color:#fff;unicode-bidi:isolate;direction:ltr;text-align:start;word-break:break-all;margin:0;line-height:1.6}
+.c-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:99px;font-size:.9rem;font-weight:700;font-family:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:rgba(255,248,235,.06);transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .3s}
+.mini-btn:hover{background:rgba(255,248,235,.12);transform:translateY(-2px)}
+.mini-btn:active{transform:scale(.96)}
+.mini-btn.solid{color:#201708;background:linear-gradient(180deg,var(--gold2),var(--gold));border:none;box-shadow:0 10px 24px -10px rgba(232,180,90,.6)}
+.mini-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;bottom:26px;right:50%;translate:50% 20px;opacity:0;pointer-events:none;background:rgba(20,24,32,.92);border:1px solid rgba(232,180,90,.4);color:var(--ink);padding:12px 22px;border-radius:99px;font-weight:700;transition:opacity .35s,translate .35s cubic-bezier(.2,.9,.25,1.2);z-index:50}
+.toast.show{opacity:1;translate:50% 0}
+@media(max-width:720px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -71,13 +93,11 @@ footer{position:relative;padding:30px 0 48px;color:#9d9688;text-align:center}
 <article class="card"><h3>رسان</h3><p><span class="label">مشکل:</span> جابه جایی فایل میان گوشی و رایانه، به ویژه فایل های بزرگ، کند و پر دردسر&nbsp;است.</p><p><span class="label">راه حل:</span> انتقال فایل و پوشه روی شبکه محلی، بدون حساب کاربری و اینترنت، با مکث، ادامه انتقال و بررسی درستی&nbsp;فایل.</p><p><span class="label">خروجی:</span> انتقال مستقیم و محلی میان اندروید و ویندوز، آزموده شده در هر دو جهت با فایل های&nbsp;بزرگ.</p></article>
 <article class="card"><h3>گاه نما</h3><p><span class="label">مشکل:</span> تقویم، مناسبت ها، اوقات شرعی و منابع مطالعه برای کاربر فارسی زبان در چند برنامه پراکنده&nbsp;است.</p><p><span class="label">راه حل:</span> تقویم شمسی، قمری و میلادی، مناسبت ها، رویداد شخصی، اوقات شرعی، قبله نما و قرآن خوان در یک برنامه عمدتا&nbsp;آفلاین.</p><p><span class="label">خروجی:</span> محصولی فارسی و یکپارچه برای برنامه ریزی روزانه و مطالعه، با توزیع آزمایشی&nbsp;داخلی.</p></article>
 <article class="card"><h3>نامه رسان</h3><p><span class="label">مشکل:</span> پیامک های مهم میان هرزنامه و کدهای تایید گم می&nbsp;شوند.</p><p><span class="label">راه حل:</span> مدیریت پیامک فارسی با تشخیص کد تایید روی خود گوشی، پالایش هرزنامه، پشتیبانی از دو سیم کارت و ارسال زمان بندی&nbsp;شده.</p><p><span class="label">خروجی:</span> صندوق پیامک مرتب تر با پردازش روی گوشی و رابط راست به چپ روشن و&nbsp;تیره.</p></article>
-<article class="card"><h3>جزوه تفسیر</h3><p><span class="label">مشکل:</span> پرسش ها و نکته های مرور تفسیر موضوعی، پراکنده و سخت یاب&nbsp;هستند.</p><p><span class="label">راه حل:</span> محیط فارسی قابل جست وجو با فیلتر مطالب و مرور پرسش ها با فلش کارت، با دسترسی آفلاین پس از بارگذاری&nbsp;اولیه.</p><p><span class="label">خروجی:</span> وب اپ عمومی برای مطالعه و مرور، قابل اجرا در مرورگر گوشی و&nbsp;رایانه.</p></article>
 <article class="card"><h3>کلیپی</h3><p><span class="label">مشکل:</span> اطلاعات حساب ها و کارت ها پراکنده نگهداری می شود و دسترسی سریع و امن به آن ها دشوار&nbsp;است.</p><p><span class="label">راه حل:</span> صندوق محلی رمزگذاری شده برای ثبت و دسته بندی اطلاعات حساب و کارت، با قفل برنامه و پشتیبان گیری در&nbsp;فایل.</p><p><span class="label">خروجی:</span> نگهداری خصوصی و آفلاین اطلاعات مهم، با نسخه بازطراحی شده روشن و&nbsp;تیره.</p></article>
 <article class="card"><h3>جریان</h3><p><span class="label">مشکل:</span> کارها، عادت ها، یادآوری ها و یادداشت های روزانه در چند جا پراکنده&nbsp;اند.</p><p><span class="label">راه حل:</span> برنامه ریز شخصی فارسی با تقویم شمسی، کار و عادت با تکرار و یادآوری، زیرکار و اولویت، و دفتر یادداشت با ذخیره&nbsp;خودکار.</p><p><span class="label">خروجی:</span> برنامه ریزی روزانه یکپارچه و آفلاین، با خروجی یادداشت در چند قالب&nbsp;رایج.</p></article>
 <article class="card"><h3>دوبلر</h3><p><span class="label">مشکل:</span> دنبال کردن محتوای غیرفارسی برای کاربر فارسی زبان دشوار&nbsp;است.</p><p><span class="label">راه حل:</span> ترجمه زنده گفتار از میکروفن یا صدای رسانه، به صورت زیرنویس یا دوبله صوتی، با کنترل شناور روی برنامه های&nbsp;دیگر.</p><p><span class="label">خروجی:</span> تجربه تماشای محتوای غیرفارسی با ترجمه هم زمان روی همان گوشی، آزموده شده با محتوای&nbsp;واقعی.</p></article>
 <article class="card"><h3>نوربان</h3><p><span class="label">مشکل:</span> نور صفحه گوشی در نور کم یا ساعت های مشخص، برای همه کاربران مناسب&nbsp;نیست.</p><p><span class="label">راه حل:</span> فیلتر سراسری صفحه با رنگ و شدت قابل تنظیم، زمان بندی روزانه و روشن و خاموش کردن سریع از تنظیمات&nbsp;گوشی.</p><p><span class="label">خروجی:</span> تنظیم ظاهر نمایشگر مطابق ترجیح کاربر، با نسخه اصلاح شده برای پایداری&nbsp;بیشتر.</p></article>
 <article class="card"><h3>باتری بان</h3><p><span class="label">مشکل:</span> کاربر برای دانستن زمان وصل یا جدا کردن شارژر باید مدام درصد باتری را بررسی&nbsp;کند.</p><p><span class="label">راه حل:</span> دو هشدار مستقل برای حد بالا و پایین شارژ، با صدا، بلندی و فاصله تکرار قابل تنظیم و ازسرگیری پس از راه اندازی دوباره&nbsp;گوشی.</p><p><span class="label">خروجی:</span> هشدار به موقع شارژ بدون بررسی پیوسته درصد باتری و بدون پایش&nbsp;مداوم.</p></article>
-<article class="card"><h3>هوم لاک</h3><p><span class="label">مشکل:</span> قفل کردن گوشی بدون کنترل اضافه روی صفحه اصلی ممکن&nbsp;نبود.</p><p><span class="label">راه حل:</span> قفل کردن گوشی با دو ضربه روی فضای خالی صفحه اصلی، بدون آیکون برنامه، صفحه تنظیمات یا اعلان&nbsp;دائمی.</p><p><span class="label">خروجی:</span> قفل سریع و بی سر و صدا، تاییدشده با آزمون دستی روی گوشی&nbsp;هدف.</p></article>
 <article class="card"><h3>ابزارهای دسکتاپ</h3><p><span class="label">مشکل:</span> کارهای تکراری روزمره در رایانه وقت زیادی از کاربر می&nbsp;گیرد.</p><p><span class="label">راه حل:</span> برنامه های ویندوز برای کارهای روزمره و خودکار کردن کارهای تکراری، با تمرکز بر سادگی&nbsp;استفاده.</p><p><span class="label">خروجی:</span> ابزارهای کاربردی دسکتاپ برای انجام سریع تر کارهای&nbsp;روزانه.</p></article>
 </div>
 </section>
@@ -101,16 +121,33 @@ footer{position:relative;padding:30px 0 48px;color:#9d9688;text-align:center}
 
 <section>
 <div class="contact">
-<h2>تماس</h2>
-<p>برای گفت‌وگو درباره همکاری و ساخت محصول، با این ایمیل در تماس&nbsp;باشید.</p>
-<a class="mail" href="mailto:parsadolati.studio@gmail.com">parsadolati.studio@gmail.com</a>
+<span class="kicker">در تماس باشیم</span>
+<h2>راه‌های ارتباطی</h2>
+<p class="sec-sub">برای همکاری، پروژه یا هر سؤالی خوشحال می‌شم پیامت رو&nbsp;بخونم.</p>
+<div class="contact-grid">
+<article class="c-card"><div class="c-top"><span class="c-icon"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.2-2.1 1.6a13.5 13.5 0 0 0 6.1 6.1l1.6-2.1L20 15.5V19a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></span><div><p class="c-label">شماره تماس</p><p class="c-value">+98 936 736 1020</p></div></div><div class="c-actions"><a class="mini-btn solid" href="tel:+989367361020">تماس<svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.2-2.1 1.6a13.5 13.5 0 0 0 6.1 6.1l1.6-2.1L20 15.5V19a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></a><button class="mini-btn copy-btn" data-copy="+989367361020" data-msg="شماره تماس کپی شد"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>کپی</button></div></article>
+<article class="c-card"><div class="c-top"><span class="c-icon"><svg class="fill" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><div><p class="c-label">تلگرام</p><p class="c-value">@ParsaX</p></div></div><div class="c-actions"><a class="mini-btn solid" href="https://t.me/ParsaX" target="_blank" rel="noopener">ارسال پیام<svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" transform="rotate(180 12 12)"/></svg></a></div></article>
+<article class="c-card"><div class="c-top"><span class="c-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg></span><div><p class="c-label">ایمیل</p><p class="c-value">parsadolati.studio@gmail.com</p></div></div><div class="c-actions"><a class="mini-btn solid" href="mailto:parsadolati.studio@gmail.com">ارسال ایمیل<svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" transform="rotate(180 12 12)"/></svg></a><button class="mini-btn copy-btn" data-copy="parsadolati.studio@gmail.com" data-msg="آدرس ایمیل کپی شد"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>کپی</button></div></article>
+<article class="c-card"><div class="c-top"><span class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9 9 9 0 0 1-9 9H4.8c-1 0-1.8-.8-1.8-1.8V12a9 9 0 0 1 9-9Z"/><path d="m8.4 12.3 2.5 2.5 4.9-5.2"/></svg></span><div><p class="c-label">پیام‌رسان بله</p><p class="c-value">@ParsaDolati</p></div></div><div class="c-actions"><a class="mini-btn solid" href="https://ble.ir/ParsaDolati" target="_blank" rel="noopener">ارسال پیام<svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" transform="rotate(180 12 12)"/></svg></a></div></article>
+</div>
 </div>
 </section>
 </main>
-<footer>پارسا دولتی، تهران</footer>
+<footer>توسعه داده شده توسط پارسا دولتی</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".card,.item,.contact").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+document.querySelectorAll(".card,.item,.contact,.c-card").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+const toast=document.getElementById("toast");let toastTimer;
+document.querySelectorAll(".copy-btn").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){const ta=document.createElement("textarea");ta.value=b.dataset.copy;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}toast.textContent=b.dataset.msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}));
+</script>
+<script>
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{
+const k=(e.key||"").toLowerCase();
+if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c"].includes(k))||((e.ctrlKey||e.metaKey)&&["u","s"].includes(k))){e.preventDefault();e.stopPropagation();return false}
+});
+document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 </script>
 </body>
 </html>
